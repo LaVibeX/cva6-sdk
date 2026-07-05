@@ -8,7 +8,10 @@ ITS_TEMPLATE_FILE=../fitImage.its.template
 ITS_FILE=../fitImage.its
 FIT_BINARY_NAME=$BINARIES_DIR/fitImage.itb
 
-GENIMAGE_CFG=../$2
+# $1 is BINARIES_DIR; genimage config is the last script argument.
+for arg in "$@"; do
+    GENIMAGE_CFG=../$arg
+done
 
 if grep -q '^BR2_RISCV_32=y' ${BR2_CONFIG}; then
     KERNEL_LOAD_ADDRESS=0x80400000

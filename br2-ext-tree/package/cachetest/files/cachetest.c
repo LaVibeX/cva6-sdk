@@ -42,13 +42,19 @@ void sweep(int stride)
   long instrets = read_csr(instret) - instret_start;
   long cycles = read_csr(cycle) - cycle_start;
 
+  if (instrets == 0)
+  {
+    printf("working_set = %2dKB, %ld instructions, %ld cycles, CPI = n/a\n",
+           working_set / 1024, instrets, cycles);
+    return;
+  }
+
   printf("working_set = %2dKB, %ld instructions, %ld cycles, CPI = %f\n", 
          working_set / 1024, instrets, cycles, (float) cycles / instrets);
 }
 
 int main()
 {
-  sweep(0);
   sweep(1);
   sweep(2);
   sweep(4);
